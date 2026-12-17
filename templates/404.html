@@ -1,0 +1,8 @@
+{% extends "basis.html" %}
+{% block titel %}Seite nicht gefunden – {{ s.titel }}{% endblock %}
+{% block inhalt %}
+<article class="rahmen seite">
+  <h1 class="seitentitel">Diese Seite gibt es nicht.</h1>
+  <div class="text"><p>Vielleicht hat sich die Adresse geändert. Alle Gespräche finden Sie in der <a href="{{ u('folgen/') }}">Übersicht der Folgen</a>.</p></div>
+</article>
+{% endblock %}

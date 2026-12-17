@@ -1,0 +1,30 @@
+{% extends "basis.html" %}
+{% from "_teile.html" import spieler, meta %}
+{% block titel %}{{ f.thema }} – {{ s.titel }}{% endblock %}
+{% block beschreibung %}{{ f.beschreibung or (f.thema ~ ' ' ~ f.gast ~ '.') }}{% endblock %}
+{% block inhalt %}
+<article class="rahmen folge">
+  <header class="folge-kopf">
+    <p class="dachzeile"><a href="{{ u('folgen/') }}">Alle Folgen</a><span aria-hidden="true"> / </span>{{ meta(f) }}</p>
+    <h1 class="frage">{{ f.thema|fest }}</h1>
+    {% if f.gast %}<p class="gast">{{ f.gast }}</p>{% endif %}
+    {% if f.beschreibung %}<p class="kurz">{{ f.beschreibung }}</p>{% endif %}
+    {% if f.themen %}<p class="folge-themen">{{ 'Themen' if f.themen|length > 1 else 'Thema' }}: {% for t in f.themen %}<a href="{{ u('folgen/themen/') }}#{{ t.slug }}">{{ t.titel }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    {% if f.bild %}<img class="gastbild" src="{{ u(f.bild) }}" alt="" loading="lazy">{% endif %}
+    {% if f.audio %}{{ spieler(f) }}{% endif %}
+    <p class="andernorts">{% if f.dauer %}{{ f.dauer }}. {% endif %}Auch bei
+      {% for h in s.hoeren if h.name != 'RSS-Feed' %}<a href="{{ f.spotify if h.name == 'Spotify' and f.spotify else h.url }}" target="_blank" rel="noopener">{{ h.name }}</a>{% if not loop.last %} und {% endif %}{% endfor %}.
+    </p>
+  </header>
+  {% if f.shownotes.strip() %}
+  <section class="shownotes" aria-labelledby="sn">
+    <h2 id="sn" class="abschnitt-titel">Shownotes</h2>
+    {{ f.shownotes|safe }}
+  </section>
+  {% endif %}
+  <nav class="blaettern" aria-label="Weitere Folgen">
+    {% if f.aelter %}<a class="zurueck" href="{{ u(f.aelter.pfad) }}"><span>Vorherige Folge</span>{{ f.aelter.thema }}</a>{% else %}<span></span>{% endif %}
+    {% if f.neuer %}<a class="vor" href="{{ u(f.neuer.pfad) }}"><span>Nächste Folge</span>{{ f.neuer.thema }}</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titel %}{{ s.titel }}{% endblock %}</title>
+<meta name="description" content="{% block beschreibung %}{{ s.untertitel }}. {{ s.beschreibung }}{% endblock %}">
+{% if absolut(pfad) %}<link rel="canonical" href="{{ absolut(pfad) }}">{% endif %}
+<meta property="og:site_name" content="{{ s.titel }}">
+<meta property="og:title" content="{{ self.titel() }}">
+<meta property="og:description" content="{{ self.beschreibung() }}">
+{% if s.bild and absolut(s.bild) %}<meta property="og:image" content="{{ absolut(s.bild) }}">{% endif %}
+<link rel="alternate" type="application/rss+xml" title="{{ s.titel }}" href="{{ s.feed }}">
+<link rel="preload" href="{{ u('static/fonts/newsreader-latin-opsz-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ u('static/css/stil.css') }}?v={{ css_version }}">
+{% if s.bild %}<link rel="icon" href="{{ u(s.bild) }}">{% endif %}
+</head>
+<body class="{% block koerperklasse %}{% endblock %}">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="rahmen kopf-innen">
+    <a class="wortmarke" href="{{ u('') }}">{% if s.bild %}<img src="{{ u(s.bild) }}" alt="" width="36" height="36">{% endif %}{{ s.titel }}</a>
+    <nav class="menue" aria-label="Hauptmenü">
+      <a href="{{ u('folgen/') }}"{% if pfad.startswith('folgen/') %} aria-current="page"{% endif %}>Folgen</a>
+      {% for p in seiten if p.menue %}
+      <a href="{{ u(p.pfad) }}"{% if pfad == p.pfad %} aria-current="page"{% endif %}>{{ p.titel }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+{% block inhalt %}{% endblock %}
+</main>
+<footer class="fuss">
+  <div class="rahmen fuss-innen">
+    <div>
+      <p class="wortmarke">{{ s.titel }}</p>
+      <p class="fuss-zeile">{{ s.untertitel }}</p>
+    </div>
+    <nav aria-label="Hören">
+      <p class="fuss-titel">Hören</p>
+      <ul>{% for h in s.hoeren %}<li><a href="{{ h.url }}" target="_blank" rel="noopener">{{ h.name }}</a></li>{% endfor %}</ul>
+    </nav>
+    <nav aria-label="Rechtliches">
+      <p class="fuss-titel">Rechtliches</p>
+      <ul>{% for p in seiten if p.fuss %}<li><a href="{{ u(p.pfad) }}">{{ p.titel }}</a></li>{% endfor %}</ul>
+    </nav>
+  </div>
+  {% set logos = [s.hochschule, s.institut]|select|selectattr('logo')|list %}
+  {% if logos %}
+  <div class="rahmen fuss-hochschule">
+    <div class="fuss-logos">
+      {% for l in logos %}<a href="{{ l.url }}" target="_blank" rel="noopener">{% if l.logo_weiss %}<img class="weiss" src="{{ u(l.logo_weiss) }}" alt="{{ l.name }}">{% else %}<img src="{{ u(l.logo) }}" alt="{{ l.name }}">{% endif %}</a>{% endfor %}
+    </div>
+    {% if s.hochschule and s.hochschule.satz %}<p>{{ s.hochschule.satz }}</p>{% endif %}
+  </div>
+  {% endif %}
+  <div class="rahmen fuss-unten">© {{ jahr }} {{ s.autorin }}</div>
+</footer>
+<script src="{{ u('static/js/seite.js') }}?v={{ css_version }}" defer></script>
+</body>
+</html>

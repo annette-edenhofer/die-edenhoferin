@@ -1,0 +1,35 @@
+{% extends "basis.html" %}
+{% from "_teile.html" import eintrag, ansicht, themenindex %}
+{% block titel %}Folgen nach Thema – {{ s.titel }}{% endblock %}
+{% block inhalt %}
+<div class="rahmen">
+  <header class="seitenkopf">
+    <h1 class="seitentitel">Alle Folgen</h1>
+    <p class="einleitung">{{ anzahl_folgen }} Gespräche in {{ themen|selectattr('folgen')|list|length }} Themen. Viele Folgen berühren mehr als ein Thema und stehen deshalb mehrmals.</p>
+    {{ ansicht('thema', u) }}
+    {{ themenindex(themen, u) }}
+  </header>
+  {% for t in themen if t.folgen %}
+  <section class="themengruppe" id="{{ t.slug }}" aria-labelledby="h-{{ t.slug }}">
+    <div class="themenkopf">
+      <h2 id="h-{{ t.slug }}" class="themen-titel">{{ t.titel }}</h2>
+      <div class="themen-text">{{ t.beschreibung|safe }}</div>
+      <p class="themen-zahl">{{ t.folgen|length }} {{ 'Folge' if t.folgen|length == 1 else 'Folgen' }}</p>
+    </div>
+    <ol class="register">
+      {% for f in t.folgen %}{{ eintrag(f, u) }}{% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+  {% if ohne_thema %}
+  <section class="themengruppe" id="weitere" aria-labelledby="h-weitere">
+    <div class="themenkopf">
+      <h2 id="h-weitere" class="themen-titel">Weitere Gespräche</h2>
+    </div>
+    <ol class="register">
+      {% for f in ohne_thema %}{{ eintrag(f, u) }}{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "basis.html" %}
+{% from "_teile.html" import spieler, eintrag, themenindex %}
+{% block koerperklasse %}start{% endblock %}
+{% block inhalt %}
+{% for h in hinweise %}
+<aside class="hinweis rahmen">
+  <p><strong>{{ h.titel }}</strong></p>
+  {{ h.html|safe }}
+  {% if h.link %}<p><a href="{{ h.link }}">Mehr dazu</a></p>{% endif %}
+</aside>
+{% endfor %}
+
+{% if neueste %}
+<section class="buehne rahmen" aria-labelledby="neueste-frage">
+  <p class="dachzeile">Neue Folge vom {{ neueste.datum_lang }}</p>
+  <h1 id="neueste-frage" class="frage"><a href="{{ u(neueste.pfad) }}">{{ neueste.thema|fest }}</a></h1>
+  {% if neueste.gast %}<p class="gast">{{ neueste.gast }}</p>{% endif %}
+  {% if neueste.beschreibung %}<p class="kurz">{{ neueste.beschreibung }}</p>{% endif %}
+  {{ spieler(neueste) }}
+  <p class="weiter"><a href="{{ u(neueste.pfad) }}">Shownotes zur Folge lesen</a></p>
+</section>
+{% endif %}
+
+<section class="vorstellung" aria-label="Über den Podcast">
+  <div class="rahmen vorstellung-innen{% if s.portrait %} mit-foto{% endif %}">
+    {% if s.portrait %}<img class="foto" src="{{ u(s.portrait) }}" alt="{{ s.autorin }}" width="1200" height="798">
+    {% elif s.bild %}<img class="cover" src="{{ u(s.bild) }}" alt="Titelbild des Podcasts „{{ s.titel }}“" width="176" height="176">{% endif %}
+    <div>
+      <p class="leitsatz">{{ s.untertitel }}.</p>
+      <p>{{ s.beschreibung }} Mit {{ s.autorin }}.</p>
+      <p class="hoeren">Zu hören bei
+        {% for h in s.hoeren %}<a href="{{ h.url }}" target="_blank" rel="noopener">{{ h.name }}</a>{% if not loop.last %}{% if loop.revindex == 2 %} und {% else %}, {% endif %}{% endif %}{% endfor %}.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% if weitere %}
+<section class="rahmen abschnitt" aria-labelledby="zuletzt">
+  <h2 id="zuletzt" class="abschnitt-titel">Zuletzt erschienen</h2>
+  <ol class="register">
+    {% for f in weitere %}{{ eintrag(f, u) }}{% endfor %}
+  </ol>
+  <p class="weiter"><a href="{{ u('folgen/') }}">Alle {{ anzahl_folgen }} Folgen ansehen</a></p>
+</section>
+{% endif %}
+
+{% if themen|selectattr('folgen')|list %}
+<section class="rahmen abschnitt abschnitt-themen" aria-labelledby="nach-thema">
+  <h2 id="nach-thema" class="abschnitt-titel">Folgen nach Thema</h2>
+  {{ themenindex(themen, u) }}
+</section>
+{% endif %}
+{% endblock %}

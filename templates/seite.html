@@ -1,0 +1,16 @@
+{% extends "basis.html" %}
+{% block titel %}{{ seite.titel }} – {{ s.titel }}{% endblock %}
+{% block inhalt %}
+<article class="rahmen seite">
+  <h1 class="seitentitel">{{ seite.titel }}</h1>
+  <div class="seite-inhalt{% if seite.bild %} mit-bild{% endif %}">
+    {% if seite.bild %}<figure class="seitenbild"><img src="{{ u(seite.bild) }}" alt="{{ seite.bild_alt }}" width="800" height="1000"></figure>{% endif %}
+    <div class="text">{{ seite.html|safe }}</div>
+  </div>
+  {% if seite.slug == 'ueber' %}
+  <div class="hochschul-logos">
+    {% for l in [s.hochschule, s.institut]|select|selectattr('logo') %}<a href="{{ l.url }}" target="_blank" rel="noopener"><img src="{{ u(l.logo) }}" alt="{{ l.name }}"></a>{% endfor %}
+  </div>
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "basis.html" %}
+{% from "_teile.html" import eintrag, ansicht %}
+{% block titel %}Alle Folgen – {{ s.titel }}{% endblock %}
+{% block inhalt %}
+<div class="rahmen">
+  <header class="seitenkopf">
+    <h1 class="seitentitel">Alle Folgen</h1>
+    {{ ansicht('datum', u) }}
+    <div class="werkzeuge" hidden>
+      <div class="suche">
+        <label for="suche">Folgen durchsuchen</label>
+        <input id="suche" type="search" placeholder="Thema, Gast oder Literatur, z. B. Arendt" autocomplete="off">
+      </div>
+      <div class="gruppe" role="group" aria-labelledby="g-reihenfolge">
+        <span id="g-reihenfolge" class="gruppe-titel">Reihenfolge</span>
+        <div class="knoepfe">
+        <button type="button" class="knopf" data-reihenfolge="neu" aria-pressed="true">Neueste zuerst</button>
+        <button type="button" class="knopf" data-reihenfolge="alt" aria-pressed="false">Älteste zuerst</button>
+        </div>
+      </div>
+      <div class="gruppe" role="group" aria-labelledby="g-thema">
+        <span id="g-thema" class="gruppe-titel">Thema</span>
+        <div class="knoepfe">
+        <button type="button" class="knopf" data-thema="" aria-pressed="true">Alle</button>
+        {% for t in themen if t.folgen %}<button type="button" class="knopf" data-thema="{{ t.slug }}" data-titel="{{ t.titel }}" aria-pressed="false">{{ t.titel }}</button>{% endfor %}
+        </div>
+      </div>
+      <p id="treffer" class="treffer" aria-live="polite"></p>
+    </div>
+  </header>
+  <div id="liste">
+  {% for jahr, liste in jahrgaenge.items() %}
+  <section class="jahrgang" aria-labelledby="j{{ jahr }}">
+    <h2 id="j{{ jahr }}" class="jahr">{{ jahr }}</h2>
+    <ol class="register">
+      {% for f in liste %}{{ eintrag(f, u, suche=true) }}{% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+  </div>
+  <p id="keine-treffer" class="keine-treffer" hidden>Keine Folge passt dazu. Versuchen Sie einen Nachnamen, ein einzelnes Stichwort oder „Alle“ Themen.</p>
+</div>
+{% endblock %}

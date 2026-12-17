@@ -1,0 +1,38 @@
+{% macro spieler(f) %}
+<div class="spieler" data-spieler data-src="{{ f.audio }}" data-dauer="{{ f.dauer_s }}" data-titel="{{ f.thema }}" data-spotify="{{ f.spotify }}">
+  <noscript><audio controls preload="none" src="{{ f.audio }}"></audio></noscript>
+</div>
+{% endmacro %}
+
+{% macro meta(f, gross=false) -%}
+{% if f.trailer %}Trailer vom {{ f.datum_lang }}{% else %}Folge {{ f.nummer }} vom {{ f.datum_lang }}{% endif %}
+{%- endmacro %}
+
+{% macro eintrag(f, u, suche=false) %}
+<li class="eintrag"{% if suche %} data-text="{{ f.suchtext }}" data-themen="{% for t in f.themen %}{{ t.slug }} {% endfor %}"{% endif %}>
+  <a href="{{ u(f.pfad) }}">
+    <span class="eintrag-nr" aria-hidden="true">{% if f.trailer %}T{% else %}{{ f.nummer }}{% endif %}</span>
+    <span class="eintrag-text">
+      <span class="eintrag-frage">{{ f.thema|fest }}</span>
+      {% if f.gast %}<span class="eintrag-gast">{{ f.gast }}</span>{% endif %}
+      {% if f.beschreibung %}<span class="eintrag-kurz">{{ f.beschreibung }}</span>{% endif %}
+    </span>
+    <span class="eintrag-datum">{{ f.datum_lang }}</span>
+  </a>
+</li>
+{% endmacro %}
+
+{% macro ansicht(aktiv, u) %}
+<nav class="ansicht" aria-label="Folgen ordnen">
+  <a href="{{ u('folgen/') }}"{% if aktiv == 'datum' %} aria-current="page"{% endif %}>Nach Datum</a>
+  <a href="{{ u('folgen/themen/') }}"{% if aktiv == 'thema' %} aria-current="page"{% endif %}>Nach Thema</a>
+</nav>
+{% endmacro %}
+
+{% macro themenindex(themen, u) %}
+<ul class="themenindex">
+  {% for t in themen if t.folgen %}
+  <li><a href="{{ u('folgen/themen/') }}#{{ t.slug }}">{{ t.titel }}</a> <span class="zahl">{{ t.folgen|length }}</span></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
