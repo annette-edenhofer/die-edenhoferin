@@ -1,0 +1,238 @@
+# Redaktionssystem (Pages CMS, https://app.pagescms.org)
+# Legt fest, was Annette auf der Website bearbeiten kann. Am Aufbau der Website ändert diese Datei nichts.
+
+media:
+  input: public/bilder
+  output: /bilder
+
+content:
+  - name: folgen
+    label: Folgen
+    type: collection
+    path: content/folgen
+    view:
+      fields: [thema, datum, nummer, ausblenden]
+      primary: thema
+      sort: [datum, nummer, thema]
+      search: [thema, gast]
+      default:
+        sort: datum
+        order: desc
+    actions:
+      - name: folgen-abholen
+        label: Neue Folgen jetzt von Spotify holen
+        workflow: website.yml
+        scope: collection
+        confirm:
+          title: Neue Folgen holen?
+          message: Die Website schaut bei Spotify nach neuen Folgen und wird neu erstellt. Das dauert etwa zwei Minuten.
+          button: Ja, jetzt holen
+    fields:
+      - name: thema
+        label: Titel der Folge
+        type: string
+        required: true
+        description: Erscheint groß auf der Website, meist die Frage der Folge.
+      - name: gast
+        label: Gast
+        type: string
+        description: Zum Beispiel „mit Prof. Dr. Maria Muster". Darf leer bleiben.
+      - name: beschreibung
+        label: Kurzbeschreibung
+        type: text
+        description: Ein bis zwei Sätze – worum es geht und wer zu Gast ist. Steht auf der Website unter dem Titel.
+      - name: themen
+        label: Themen
+        type: reference
+        description: Ein oder zwei Themen auswählen. Neue Themen legst du unter „Themen" an.
+        options:
+          collection: themen
+          multiple: true
+          label: "{fields.titel}"
+          search: titel
+      - name: datum
+        label: Erscheinungsdatum
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: nummer
+        label: Folgennummer
+        type: number
+      - name: bild
+        label: Bild zur Folge (freiwillig)
+        type: image
+        description: Zum Beispiel ein Foto des Gastes. Erscheint rund unter dem Titel.
+      - name: ausblenden
+        label: Diese Folge auf der Website nicht zeigen
+        type: boolean
+        default: false
+      - name: body
+        label: Shownotes
+        type: rich-text
+        description: >-
+          Überschriften als „Überschrift 3", Literatur als Aufzählung, Links einfach als Adresse einfügen.
+          Die Website zeigt dann nur den Namen der Website an, z. B. „katholisch.de".
+      - { name: dauer, type: string, hidden: true }
+      - { name: audio, type: string, hidden: true }
+      - { name: spotify, type: string, hidden: true }
+      - { name: titel_spotify, type: string, hidden: true }
+      - { name: art, type: string, hidden: true, default: folge }
+      - { name: guid, type: string, hidden: true }
+      - { name: quelle, type: string, hidden: true }
+
+  - name: themen
+    label: Themen
+    type: collection
+    path: content/themen
+    view:
+      fields: [titel, reihenfolge]
+      primary: titel
+      default:
+        sort: reihenfolge
+        order: asc
+    fields:
+      - name: titel
+        label: Name des Themas
+        type: string
+        required: true
+      - name: reihenfolge
+        label: Reihenfolge auf der Website (1 = zuerst)
+        type: number
+        default: 20
+      - name: body
+        label: Kurze Beschreibung
+        type: rich-text
+
+  - name: seiten
+    label: Seiten
+    type: collection
+    path: content/seiten
+    view:
+      fields: [titel, im_menue, in_fusszeile]
+      primary: titel
+      default:
+        sort: reihenfolge
+        order: asc
+    fields:
+      - name: titel
+        label: Titel der Seite
+        type: string
+        required: true
+      - name: im_menue
+        label: Oben im Menü zeigen
+        type: boolean
+        default: false
+      - name: in_fusszeile
+        label: Unten in der Fußzeile zeigen
+        type: boolean
+        default: false
+      - name: reihenfolge
+        label: Reihenfolge im Menü (1 = ganz links)
+        type: number
+        default: 5
+      - name: bild
+        label: Bild (freiwillig)
+        type: image
+        description: Erscheint neben dem Text, zum Beispiel ein Porträtfoto.
+      - name: bild_alt
+        label: Wer oder was ist auf dem Bild zu sehen?
+        type: string
+        description: Für Menschen, die das Bild nicht sehen können, zum Beispiel „Annette Edenhofer".
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: hinweise
+    label: Ankündigungen
+    type: collection
+    path: content/hinweise
+    view:
+      fields: [titel, sichtbar, bis]
+      primary: titel
+    fields:
+      - name: titel
+        label: Überschrift
+        type: string
+        required: true
+      - name: sichtbar
+        label: Auf der Startseite zeigen
+        type: boolean
+        default: true
+      - name: bis
+        label: Zeigen bis (freiwillig)
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: link
+        label: Link für „Mehr dazu" (freiwillig)
+        type: string
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: einstellungen
+    label: Einstellungen
+    type: file
+    path: content/einstellungen.yml
+    fields:
+      - name: titel
+        label: Name des Podcasts
+        type: string
+        required: true
+      - name: untertitel
+        label: Leitsatz
+        type: string
+      - name: beschreibung
+        label: Kurzbeschreibung (Startseite)
+        type: text
+      - name: autorin
+        label: Gastgeberin
+        type: string
+      - name: bild
+        label: Titelbild
+        type: image
+      - name: portrait
+        label: Foto auf der Startseite
+        type: image
+        description: Steht neben dem Leitsatz, im ganzen Format. Leer lassen, dann erscheint dort das Titelbild.
+      - name: hoeren
+        label: Hier kann man den Podcast hören
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: url, label: Adresse, type: string }
+      - name: hochschule
+        label: Hochschule (Satz und, falls gewünscht, Logo unten auf jeder Seite)
+        type: object
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: url, label: Adresse der Website, type: string }
+          - { name: logo, label: Logo, type: image }
+          - { name: satz, label: Satz neben dem Logo, type: string }
+      - name: institut
+        label: Institut (zweites Logo unten auf jeder Seite)
+        type: object
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: url, label: Adresse der Website, type: string }
+          - { name: logo, label: Logo, type: image }
+          - { name: logo_weiss, label: Logo in Weiß (für den dunklen Fuß der Seite), type: image }
+      - name: startseite_folgen
+        label: Wie viele ältere Folgen auf der Startseite stehen
+        type: number
+        default: 6
+      - name: adresse
+        label: Adresse der Website
+        type: string
+        description: Zum Beispiel https://die-edenhoferin.de – nur ändern, wenn Jacob es sagt.
+      - name: feed
+        label: Spotify-Feed
+        type: string
+        description: Von hier holt die Website neue Folgen. Nicht ändern.
+
+actions:
+  - name: website-neu
+    label: Website neu erstellen
+    workflow: website.yml
