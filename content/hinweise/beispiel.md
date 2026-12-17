@@ -1,8 +1,5 @@
 ---
-titel: Neue Folge jeden zweiten Freitag
+titel: Neue Folge einmal im Monat
 sichtbar: false
-bis: ''
-link: ''
 ---
-
 Beispiel für eine Ankündigung. Sie erscheint oben auf der Startseite, sobald „Sichtbar" eingeschaltet ist.
