@@ -36,7 +36,7 @@ content:
       - name: gast
         label: Gast
         type: string
-        description: Zum Beispiel „mit Prof. Dr. Maria Muster". Darf leer bleiben.
+        description: Titel, Name und kurz Funktion oder Institution, zum Beispiel „mit Prof. Dr. Maria Muster, Professorin für Theologie an der KHSB". Darf leer bleiben.
       - name: beschreibung
         label: Kurzbeschreibung
         type: text
