@@ -1,0 +1,26 @@
+titel: Die Edenhoferin
+untertitel: Glaube, Liebe, Hoffnung aus Berlin
+beschreibung: Gespräche zu Themen aus Kirche, Gesellschaft und Politik aus katholischer Perspektive.
+autorin: Annette Edenhofer
+bild: /bilder/cover.jpg
+portrait: /bilder/annette-edenhofer-breit.jpg
+hoeren:
+  - name: Spotify
+    url: https://open.spotify.com/show/5qCuAGBdrKvjXGkg667GcV
+  - name: Apple Podcasts
+    url: https://podcasts.apple.com/de/podcast/id1663495169
+  - name: RSS-Feed
+    url: https://anchor.fm/s/b6104b70/podcast/rss
+startseite_folgen: 6
+adresse: ''
+feed: https://anchor.fm/s/b6104b70/podcast/rss
+hochschule:
+  name: Katholische Hochschule für Sozialwesen Berlin
+  url: https://www.khsb-berlin.de
+  logo: ''
+  satz: Annette Edenhofer ist Professorin für Religionspädagogik am Berliner Institut für Religionspädagogik und Pastoral (BIRP) der Katholischen Hochschule für Sozialwesen Berlin.
+institut:
+  name: Berliner Institut für Religionspädagogik und Pastoral
+  url: https://birp-berlin.de/
+  logo: /bilder/birp-logo.svg
+  logo_weiss: /bilder/birp-logo-weiss.svg
