@@ -1,5 +1,6 @@
 {% extends "basis.html" %}
 {% from "_teile.html" import spieler, eintrag, themenindex %}
+{% block titel %}{{ s.titel }} – Podcast zu Glaube, Kirche und Gesellschaft{% endblock %}
 {% block koerperklasse %}start{% endblock %}
 {% block inhalt %}
 {% for h in hinweise %}
